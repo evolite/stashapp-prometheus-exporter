@@ -1,6 +1,6 @@
 # stashapp-prometheus-exporter
 
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/evolite/stashapp-prometheus-exporter/badge)](https://scorecard.dev/viewer/?uri=github.com/evolite/stashapp-prometheus-exporter)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/evolite/stashapp-prometheus-exporter/badge)](https://scorecard.dev/viewer/?uri=github.com/evolite/stashapp-prometheus-exporter) [![Quality gate](https://sonar.slashdir.net/api/project_badges/measure?project=stashapp-exporter&metric=alert_status&token=sqb_05a7cbc5eff38ed0bdcd4e5ee655776ebeadddd0)](https://sonar.slashdir.net/dashboard?id=stashapp-exporter) [![Security rating](https://sonar.slashdir.net/api/project_badges/measure?project=stashapp-exporter&metric=security_rating&token=sqb_05a7cbc5eff38ed0bdcd4e5ee655776ebeadddd0)](https://sonar.slashdir.net/dashboard?id=stashapp-exporter)
 
 Prometheus exporter for [Stash](https://stashapp.cc) — exposes library stats, play history, performer demographics, and more as Prometheus metrics.
 
