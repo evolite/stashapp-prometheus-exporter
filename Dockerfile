@@ -13,7 +13,8 @@ RUN apt-get update && \
 
 # Install Python dependencies
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# pip is not needed at runtime, and the packages bundled in it keep collecting CVEs
+RUN pip install --no-cache-dir -r requirements.txt && pip uninstall -y pip
 
 # Copy application source
 COPY src ./src
