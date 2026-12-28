@@ -10,6 +10,7 @@ permissions:
   packages: write
 
 env:
+  TRIVY_IMAGE: docker.io/aquasec/trivy:0.77.0@sha256:2549d88efbca87517ad102cbd43e741624b5ecd04cb86fa17798774f5a80844c
   IMAGE: ghcr.io/evolite/stashapp-prometheus-exporter
   # The major version :latest follows. Kept on 1 after v2 ships so that users
   # on :latest don't get v2's renamed metrics without opting in; bump it later.
@@ -50,6 +51,18 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Built for the runner's platform only, so nothing is pushed before it passes the scan.
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: scan:ci
+
+      - name: 'Trivy: no fixable HIGH or CRITICAL findings'
+        run: >
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD":/src -w /src $TRIVY_IMAGE
+          image --scanners vuln,secret --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 scan:ci
 
       - uses: docker/build-push-action@v7
         with:
